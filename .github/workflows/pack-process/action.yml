@@ -18,7 +18,7 @@ runs:
             sed -i 's/ExampleKernel by osm0sis @ xda-developers/NonGKI Kernel Build by JackAltman @ GitHub/g' AnyKernel3/anykernel.sh
             sed -i 's/do.devicecheck=1/do.devicecheck=0/g' AnyKernel3/anykernel.sh
             sed -i 's!BLOCK=/dev/block/platform/omap/omap_hsmmc.0/by-name/boot;!BLOCK=auto;!g' AnyKernel3/anykernel.sh
-            sed -i 's/IS_SLOT_DEVICE=0;/is_slot_device=auto;/g' AnyKernel3/anykernel.sh
+            sed -i 's/IS_SLOT_DEVICE=0;/IS_SLOT_DEVICE=auto;/g' AnyKernel3/anykernel.sh
 
             if [[ "${{ env.PACK_KMODULES }}" == "true" ]]; then
               sed -i 's/^do\.modules=.*/do.modules=1/' AnyKernel3/anykernel.sh
@@ -34,6 +34,10 @@ runs:
           if [[ -f "$IMAGE_DIR/Image.gz-dtb" ]]; then
             cp -fp $IMAGE_DIR/Image.gz-dtb tmp
             echo "Found Image.gz-dtb !"
+
+          elif [[ -f "$IMAGE_DIR/Image-dtb" ]]; then
+            cp -fp $IMAGE_DIR/Image-dtb tmp
+            echo "Found Image-dtb !"
 
           elif [[ -f "$IMAGE_DIR/Image.gz" ]]; then
             cp -fp $IMAGE_DIR/Image.gz tmp
@@ -124,6 +128,11 @@ runs:
             rm -f out/kernel
             cp -fp $IMAGE_DIR/Image.gz-dtb out/kernel
             echo "Found Image.gz-dtb !"
+
+          elif [[ -f "$IMAGE_DIR/Image-dtb" ]]; then
+            rm -f out/kernel
+            cp -fp $IMAGE_DIR/Image-dtb out/kernel
+            echo "Found Image-dtb !"
 
           elif [[ -f "$IMAGE_DIR/Image.gz" ]]; then
             rm -f out/kernel
